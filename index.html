@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="main-section">
+        <div class="wrapper">
+          <header class="card-header">
+            <div class="brand-badge" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </div>
+            <h1>Create Your Account</h1>
+            <p class="card-subtitle">Set up your profile to get started.</p>
+          </header>
+          <form action="" method="post" id="form-container">
+            <div class="field-group">
+              <label for="name"
+                >Username
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter your username"
+                  autocomplete="username"
+                />
+              </label>
+            </div>
+            <div class="field-group">
+              <label for="password"
+                >Password
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Must be 8 Characters"
+                  autocomplete="new-password"
+                />
+              </label>
+            </div>
+            <button type="submit" id="btn">Create</button>
+          </form>
+          <p class="form-hint">Your account details are stored locally in your browser.</p>
+        </div>
+        <p id="message"></p>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

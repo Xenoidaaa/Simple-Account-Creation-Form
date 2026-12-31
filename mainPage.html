@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Info</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="main-content">
+        <header class="page-header">
+          <span class="eyebrow">Account Dashboard</span>
+          <h1 id="welcome-message"></h1>
+        </header>
+        <div class="wrapper">
+          <div class="wrapper-title">
+            <h3>Account info</h3>
+            <span class="status-pill">Active</span>
+          </div>
+          <hr />
+          <article class="content">
+            <figure class="avatar-frame">
+              <img src="assets/person.svg" alt="User avatar" id="images" />
+            </figure>
+            <span class="profile-label">Username</span>
+            <p id="usernames"></p>
+            <div class="actions-group">
+              <button id="change-btn">Change Username</button>
+              <div class="change-content">
+                <form action="" id="change-form">
+                  <input
+                    type="text"
+                    id="change"
+                    placeholder="Enter a new Username"
+                    autocomplete="username"
+                  />
+                  <p id="errorMessage"></p>
+                  <div class="form-actions">
+                    <button type="submit" id="saveBtn">Save</button>
+                    <button id="cancelBtn">Cancel</button>
+                  </div>
+                </form>
+              </div>
+              <button id="picture-btn">Profile Picture</button>
+            </div>
+            <div class="danger-zone">
+              <button id="delete-btn">Delete Account</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const welcomeMessage = document.getElementById("welcome-message");
+      const usernameDisplay = document.getElementById("usernames");
+      const deleteBtn = document.getElementById("delete-btn");
+      const changeUsernameBtn = document.getElementById("change-btn");
+      const changeUsernameContainer = document.querySelector(".change-content");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const pictureBtn = document.getElementById("picture-btn");
+      const changeInput = document.getElementById("change");
+      const saveBtn = document.getElementById("saveBtn");
+      const errorMessage = document.getElementById("errorMessage");
+      const changeForm = document.getElementById("change-form");
+
+      const displayWelcome = localStorage.getItem("currentUser");
+      welcomeMessage.textContent = `Welcome ${displayWelcome}`;
+
+      const account = JSON.parse(localStorage.getItem("dataAccount")) || [];
+
+      const displayAccount = () => {
+        const currentUser = localStorage.getItem("currentUser");
+        usernameDisplay.textContent = `${currentUser}`;
+      };
+
+      const deleteAccount = () => {
+        const confirmMessage = confirm("Are you sure to delete this Account?");
+        if (confirmMessage) {
+          localStorage.removeItem("dataAccount");
+          window.location.replace("index.html");
+        }
+      };
+
+      deleteBtn.addEventListener("click", () => {
+        deleteAccount();
+      });
+
+      changeUsernameBtn.addEventListener("click", () => {
+        changeUsernameContainer.style.display = "flex";
+        changeUsernameBtn.disabled = true;
+        errorMessage.textContent = "";
+        changeInput.value = "";
+      });
+
+      cancelBtn.addEventListener("click", () => {
+        changeUsernameContainer.style.display = "none";
+        changeUsernameBtn.disabled = false;
+        errorMessage.textContent = "";
+      });
+
+      changeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const newUsername = changeInput.value.trim();
+        if (!newUsername) {
+          errorMessage.textContent = "Username should not be empty";
+          return;
+        }
+
+        if (account.length > 0) {
+          account[0].username = newUsername;
+          localStorage.setItem("dataAccount", JSON.stringify(account));
+        }
+        localStorage.setItem("currentUser", newUsername);
+
+        welcomeMessage.textContent = `Welcome ${newUsername}`;
+        displayAccount();
+        changeUsernameContainer.style.display = "none";
+        changeUsernameBtn.disabled = false;
+        errorMessage.textContent = "";
+      });
+
+      displayAccount();
+    </script>
+  </body>
+</html>
